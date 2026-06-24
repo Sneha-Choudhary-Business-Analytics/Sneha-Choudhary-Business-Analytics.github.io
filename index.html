@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sneha Choudhary — Data Analyst & Business Analyst</title>
+<meta name="description" content="MBA Business Analytics graduate. I find the story in the data."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1117;
+    --navy-2: #161b22;
+    --navy-3: #21262d;
+    --lavender: #c9b8f5;
+    --lavender-dim: rgba(201,184,245,0.15);
+    --lavender-border: rgba(201,184,245,0.25);
+    --white: #f0f6fc;
+    --muted: #8b949e;
+    --green: #3fb950;
+    --text: #e6edf3;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 2.5rem;
+    background: rgba(13,17,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--lavender);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* SECTIONS */
+  section { padding: 6rem 0; }
+  .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 5rem;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    color: var(--lavender);
+    margin-bottom: 2rem;
+    min-height: 2rem;
+  }
+  .cursor {
+    display: inline-block;
+    width: 2px; height: 1.2em;
+    background: var(--lavender);
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--lavender);
+    color: #1a0f3c;
+  }
+  .btn-primary:hover { background: #ddd0ff; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--lavender);
+    border: 1px solid var(--lavender-border);
+  }
+  .btn-outline:hover { background: var(--lavender-dim); transform: translateY(-1px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    animation: scrollpulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollpulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  /* DIVIDER */
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .section-rule {
+    width: 48px; height: 2px;
+    background: var(--lavender);
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  #about { background: var(--navy-2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.9; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-text blockquote {
+    border-left: 2px solid var(--lavender);
+    padding-left: 1.25rem;
+    margin: 1.5rem 0;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--lavender);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  .about-stats { display: flex; flex-direction: column; gap: 1rem; }
+  .stat-card {
+    background: var(--navy-3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--lavender);
+    opacity: 0.5;
+  }
+  .stat-number {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--lavender);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .stat-desc { font-size: 0.85rem; color: var(--muted); }
+
+  /* TOOLS */
+  #tools { background: var(--navy); }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.75rem;
+  }
+  .tool-pill {
+    background: var(--navy-3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+    color: var(--text);
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .tool-pill:hover {
+    border-color: var(--lavender-border);
+    background: var(--lavender-dim);
+  }
+  .tool-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--lavender);
+    flex-shrink: 0;
+  }
+  .tool-dot.green { background: var(--green); }
+  .tools-category {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    margin-top: 2rem;
+    font-weight: 500;
+  }
+  .tools-category:first-child { margin-top: 0; }
+
+  /* PROJECTS */
+  #projects { background: var(--navy-2); }
+  .project-card {
+    background: var(--navy-3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.25s, transform 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: var(--lavender);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .project-card:hover { border-color: var(--lavender-border); transform: translateX(4px); }
+  .project-card:hover::after { opacity: 1; }
+
+  .project-meta {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .project-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    background: var(--lavender-dim);
+    border: 1px solid var(--lavender-border);
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+    font-weight: 500;
+  }
+  .project-question {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .project-body { color: var(--muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.25rem; }
+  .project-body strong { color: var(--text); font-weight: 500; }
+  .project-finding {
+    background: rgba(201,184,245,0.08);
+    border: 1px solid var(--lavender-border);
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--lavender);
+    line-height: 1.6;
+  }
+  .project-finding::before {
+    content: '→ Key finding: ';
+    font-weight: 600;
+  }
+  .project-tools { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .project-tool-badge {
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: var(--navy-2);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 0.2rem 0.55rem;
+  }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    color: var(--lavender);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 0.6rem; }
+
+  /* EXPERIENCE */
+  #experience { background: var(--navy); }
+  .exp-card {
+    background: var(--navy-2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+  }
+  .exp-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .exp-company {
+    font-size: 1.1rem; font-weight: 600; color: var(--white);
+    margin-bottom: 0.2rem;
+  }
+  .exp-role { font-size: 0.9rem; color: var(--lavender); }
+  .exp-date {
+    font-size: 0.8rem; color: var(--muted);
+    background: var(--navy-3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px;
+    padding: 0.25rem 0.65rem;
+    white-space: nowrap;
+  }
+  .exp-list { list-style: none; }
+  .exp-list li {
+    color: var(--muted);
+    font-size: 0.93rem;
+    padding: 0.35rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.7;
+  }
+  .exp-list li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--lavender);
+    font-size: 0.75rem;
+    top: 0.45rem;
+  }
+  .exp-list li strong { color: var(--text); font-weight: 500; }
+
+  /* CONTACT */
+  #contact { background: var(--navy-2); }
+  .contact-inner {
+    text-align: center;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .contact-inner .section-rule { margin: 0.75rem auto 3rem; }
+  .contact-inner p { color: var(--muted); margin-bottom: 2.5rem; line-height: 1.9; font-size: 1rem; }
+  .contact-links {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    background: var(--navy);
+  }
+  footer a { color: var(--lavender); text-decoration: none; }
+
+  /* FADE IN */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 680px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1.25rem; }
+    section { padding: 4rem 0; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-cta { flex-direction: column; }
+    .btn { text-align: center; }
+    .exp-header { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">SC</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <p class="hero-eyebrow">Data Analyst · Business Analyst · MBA Graduate</p>
+    <h1 class="hero-name">Sneha<br/>Choudhary</h1>
+    <p class="hero-tagline"><span id="typewriter"></span><span class="cursor"></span></p>
+    <p class="hero-sub">
+      I started in <strong>journalism</strong>. I learned to find stories where others saw noise.<br/>
+      Now I do the same with data — SQL, Python, Power BI, and a habit of asking
+      the question <em>behind</em> the question.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">See my work</a>
+      <a href="mailto:snehachoudhary162003@gmail.com" class="btn btn-outline">Get in touch</a>
+      <a href="https://www.linkedin.com/in/snehachoudhary-analytics" target="_blank" class="btn btn-outline">LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">Who I am</p>
+      <h2 class="section-title">The story behind the analyst</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <p>I wasn't supposed to be an analyst. I studied <strong>journalism and mass communication</strong> — I wrote stories, tracked public sentiment, and learned how to make information land.</p>
+        <p>Then during a digital marketing internship, I started tracking keyword trends — watching millions of decisions move in real time. I realised: <strong>this isn't just math. Every data point is someone making a choice.</strong></p>
+        <blockquote>Most analysts bring data. I bring the question behind the data.</blockquote>
+        <p>That instinct — finding the narrative inside the numbers — is what I bring to every dashboard, every SQL query, every stakeholder presentation.</p>
+        <p>I'm a <strong>2026 MBA graduate in Business Analytics</strong> from Medi-Caps University, and an immediate joiner open to Data Analyst and Business Analyst roles across India.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">78K+</div>
+          <div class="stat-desc">used-car records analyzed at CARS24 for pricing & inventory decisions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">40%</div>
+          <div class="stat-desc">reduction in manual analysis time through SQL workflow optimization</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">₹5,130+</div>
+          <div class="stat-desc">recoverable revenue identified through ride cancellation gap analysis</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">100K+</div>
+          <div class="stat-desc">Spotify tracks analyzed for artist brand positioning insights</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">What I work with</p>
+      <h2 class="section-title">My toolkit</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="fade-in">
+      <p class="tools-category">Query & Code</p>
+      <div class="tools-grid">
+        <div class="tool-pill"><span class="tool-dot green"></span> SQL / MySQL</div>
+        <div class="tool-pill"><span class="tool-dot green"></span> Python</div>
+        <div class="tool-pill"><span class="tool-dot"></span> Pandas</div>
+        <div class="tool-pill"><span class="tool-dot"></span> NumPy</div>
+        <div class="tool-pill"><span class="tool-dot"></span> Scikit-learn</div>
+      </div>
+      <p class="tools-category">Visualise & Report</p>
+      <div class="tools-grid">
+        <div class="tool-pill"><span class="tool-dot green"></span> Power BI</div>
+        <div class="tool-pill"><span class="tool-dot green"></span> Tableau</div>
+        <div class="tool-pill"><span class="tool-dot green"></span> Advanced Excel</div>
+        <div class="tool-pill"><span class="tool-dot"></span> DAX</div>
+        <div class="tool-pill"><span class="tool-dot"></span> Power Query</div>
+        <div class="tool-pill"><span class="tool-dot"></span> Google Analytics</div>
+      </div>
+      <p class="tools-category">Business Analysis</p>
+      <div class="tools-grid">
+        <div class="tool-pill"><span class="tool-dot"></span> BRD / FRD</div>
+        <div class="tool-pill"><span class="tool-dot"></span> Gap Analysis</div>
+        <div class="tool-pill"><span class="tool-dot"></span> UAT</div>
+        <div class="tool-pill"><span class="tool-dot"></span> Agile / Scrum</div>
+        <div class="tool-pill"><span class="tool-dot"></span> Jira</div>
+        <div class="tool-pill"><span class="tool-dot"></span> Stakeholder Mgmt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">Case studies</p>
+      <h2 class="section-title">Projects</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <!-- Project 1 -->
+    <div class="project-card fade-in">
+      <div class="project-meta">
+        <span class="project-tag">Operations</span>
+        <span class="project-question">"What's killing revenue one cancelled ride at a time?"</span>
+      </div>
+      <h3 class="project-title">Rapido — Ride Cancellation Analysis</h3>
+      <p class="project-body">
+        Analyzed <strong>750 ride requests</strong> to identify where and why rides were falling off — then put a rupee value on the problem. Built a full Power BI dashboard with DAX KPIs and heatmaps for operational visibility. Conducted gap analysis to surface specific bottlenecks in the booking-to-completion funnel.
+      </p>
+      <div class="project-finding">₹5,130+ in recoverable revenue identified through structured gap analysis across booking stages.</div>
+      <div class="project-tools">
+        <span class="project-tool-badge">SQL</span>
+        <span class="project-tool-badge">Power BI</span>
+        <span class="project-tool-badge">DAX</span>
+        <span class="project-tool-badge">Gap Analysis</span>
+      </div>
+      <a href="https://github.com/Sneha-Choudhary-Business-Analytics/rapido-ride-cancellation-analysis" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card fade-in">
+      <div class="project-meta">
+        <span class="project-tag">Marketing Analytics</span>
+        <span class="project-question">"Not all customers are equal — which ones actually matter?"</span>
+      </div>
+      <h3 class="project-title">Customer Segmentation & Profitability Analysis</h3>
+      <p class="project-body">
+        Used K-Means clustering to split <strong>2,240 customers</strong> into 4 behaviorally distinct groups — then translated the ML output into plain-language marketing recommendations that a non-technical team could act on. Also produced BRD/FRD-style documentation to bridge the gap between analysis and implementation.
+      </p>
+      <div class="project-finding">Four customer segments identified, each with distinct profitability profiles and targeted acquisition strategies.</div>
+      <div class="project-tools">
+        <span class="project-tool-badge">Python</span>
+        <span class="project-tool-badge">Scikit-learn</span>
+        <span class="project-tool-badge">Pandas</span>
+        <span class="project-tool-badge">K-Means Clustering</span>
+        <span class="project-tool-badge">BRD / FRD</span>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-card fade-in">
+      <div class="project-meta">
+        <span class="project-tag">HR Analytics</span>
+        <span class="project-question">"Who's about to leave — and can you see it before they do?"</span>
+      </div>
+      <h3 class="project-title">Employee Attrition & Workforce Risk Analysis</h3>
+      <p class="project-body">
+        Built an analytics layer on HR data to surface hidden attrition risk before it became a headcount problem. Designed executive-ready KPI dashboards and a data validation pipeline to ensure reporting accuracy across multiple data sources.
+      </p>
+      <div class="project-finding">Identified high-risk employee segments 2–3 months ahead of typical resignation signals, enabling proactive HR intervention.</div>
+      <div class="project-tools">
+        <span class="project-tool-badge">SQL</span>
+        <span class="project-tool-badge">Excel</span>
+        <span class="project-tool-badge">Power BI</span>
+        <span class="project-tool-badge">KPI Design</span>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="project-card fade-in">
+      <div class="project-meta">
+        <span class="project-tag">Brand Analytics</span>
+        <span class="project-question">"What do 100,000 tracks tell you about how artists are perceived?"</span>
+      </div>
+      <h3 class="project-title">Spotify — Artist Brand Positioning</h3>
+      <p class="project-body">
+        Mapped audio features — tempo, energy, valence, danceability — across <strong>100,000+ tracks</strong> to identify patterns in how top artists build and maintain a sonic brand. Genre-level trend analysis revealed positioning strategies that artists use (consciously or not) to own a corner of the market.
+      </p>
+      <div class="project-finding">Distinct audio fingerprints identified per genre cluster, with actionable positioning insights for artist strategy and label decisions.</div>
+      <div class="project-tools">
+        <span class="project-tool-badge">Python</span>
+        <span class="project-tool-badge">Pandas</span>
+        <span class="project-tool-badge">EDA</span>
+        <span class="project-tool-badge">Feature Engineering</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">Where I've worked</p>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="exp-card fade-in">
+      <div class="exp-header">
+        <div>
+          <div class="exp-company">CARS24</div>
+          <div class="exp-role">Business Analytics Intern</div>
+        </div>
+        <div class="exp-date">Jun 2025 – Jul 2025</div>
+      </div>
+      <ul class="exp-list">
+        <li>Analyzed <strong>78,000+ used-car listings</strong> using SQL from multiple data sources, delivering analytics that supported inventory planning and strategic decision-making.</li>
+        <li>Developed SQL-based reporting solutions that reduced manual analysis time by approximately <strong>40%</strong>.</li>
+        <li>Built and maintained <strong>Tableau dashboards and KPI reports</strong> giving leadership real-time visibility into pricing trends across 5+ markets.</li>
+        <li>Identified that <strong>70%+ of resale listings were dominated by legacy brands</strong>, directly challenging assumptions about EV/CNG market disruption.</li>
+        <li>Participated in Agile ceremonies, UAT discussions, and requirements documentation via Jira.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner fade-in">
+      <p class="section-label">Let's talk</p>
+      <h2 class="section-title">Get in touch</h2>
+      <div class="section-rule"></div>
+      <p>
+        I'm actively looking for a <strong style="color:var(--text)">Data Analyst or Business Analyst</strong> role where the problems are real and the thinking goes deep. Open to remote, hybrid, and on-site roles across India. Immediate joiner.
+        <br/><br/>
+        I read everything and reply to everyone.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:snehachoudhary162003@gmail.com" class="btn btn-primary">Email me</a>
+        <a href="https://www.linkedin.com/in/snehachoudhary-analytics" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="https://github.com/Sneha-Choudhary-Business-Analytics" target="_blank" class="btn btn-outline">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built by Sneha Choudhary · <a href="https://github.com/Sneha-Choudhary-Business-Analytics" target="_blank">Hosted free on GitHub Pages</a></p>
+</footer>
+
+<script>
+  // Typewriter
+  const lines = [
+    "I find the story in the data.",
+    "Journalist turned Data Analyst.",
+    "MBA Business Analytics, 2026.",
+    "Ask me the question behind the question."
+  ];
+  let li = 0, ci = 0, deleting = false;
+  const el = document.getElementById('typewriter');
+  function type() {
+    const current = lines[li];
+    if (!deleting) {
+      el.textContent = current.slice(0, ++ci);
+      if (ci === current.length) { deleting = true; setTimeout(type, 2200); return; }
+    } else {
+      el.textContent = current.slice(0, --ci);
+      if (ci === 0) { deleting = false; li = (li + 1) % lines.length; }
+    }
+    setTimeout(type, deleting ? 38 : 68);
+  }
+  type();
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
